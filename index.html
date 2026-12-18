@@ -96,7 +96,7 @@ header.solid .burger{background:var(--ice)}
 .hero-facts small{color:#b9c7ea;font-weight:600;font-size:13px}
 .phones{position:relative;height:540px}
 .phone{position:absolute;width:240px;aspect-ratio:9/15;border-radius:28px;overflow:hidden;border:6px solid rgba(255,255,255,.95);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);background:#0b2a78;cursor:pointer;transition:.4s}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone img,.phone video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .phone:nth-child(1){left:2%;top:60px;transform:rotate(-7deg)}
 .phone:nth-child(2){left:30%;top:0;z-index:2}
 .phone:nth-child(3){right:0;top:80px;transform:rotate(7deg)}
@@ -179,6 +179,10 @@ input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0 22px}
 .feat b{display:block;font-size:14.5px}
 .feat small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
 
+/* clinic gallery */
+.cgal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cgal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;cursor:zoom-in;box-shadow:var(--shadow)}
+.cgal img:nth-child(2n){margin-top:40px}
 /* videos */
 .vtabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:-16px 0 32px}
 .vtabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
@@ -337,6 +341,7 @@ footer a:hover{color:#fff}
       <a href="#services">Xidmətlər</a>
       <a href="#credit">Faizsiz kredit</a>
       <a href="#offers">Kampaniyalar</a>
+      <a href="#clinic">Klinika</a>
       <a href="#videos">Videolar</a>
       <a href="#branches">Filiallar</a>
       <a href="#book">Əlaqə</a>
@@ -350,7 +355,7 @@ footer a:hover{color:#fff}
 </header>
 <nav class="mnav" id="mnav">
   <button class="x" id="mclose" aria-label="Bağla">×</button>
-  <a href="#services">Xidmətlər</a><a href="#credit">Faizsiz kredit</a><a href="#offers">Kampaniyalar</a><a href="#videos">Videolar</a><a href="#faq">Suallar</a><a href="#branches">Filiallar</a><a href="#book">Əlaqə</a>
+  <a href="#services">Xidmətlər</a><a href="#credit">Faizsiz kredit</a><a href="#offers">Kampaniyalar</a><a href="#clinic">Klinika</a><a href="#videos">Videolar</a><a href="#faq">Suallar</a><a href="#branches">Filiallar</a><a href="#book">Əlaqə</a>
   <a class="btn btn-wa js-wa" href="#"><svg><use href="#i-wa"/></svg>WhatsApp-a yaz</a>
 </nav>
 
@@ -372,11 +377,11 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="phones reveal">
-      <div class="phone" data-v="zirkon"><img src="video/zirkon.jpg" alt="Zirkon — estetik gülüş"><span class="play"><svg><use href="#i-play"/></svg></span></div>
-      <div class="phone" data-v="indi-et"><img src="video/indi-et.jpg" alt="İndi et, 2 ay sonra ödəməyə başla"><span class="play"><svg><use href="#i-play"/></svg></span></div>
-      <div class="phone" data-v="bir-gulus"><img src="video/bir-gulus.jpg" alt="Bir gülüş hər şeyi dəyişir"><span class="play"><svg><use href="#i-play"/></svg></span></div>
-      <div class="badge b1"><span class="ic"><svg><use href="#i-card"/></svg></span><span>Tək şəxsiyyət vəsiqəsi ilə<small>faizsiz, komissiyasız kredit</small></span></div>
-      <div class="badge b2"><span class="ic"><svg><use href="#i-shield"/></svg></span><span>Ödənişsiz konsultasiya<small>həkim müayinəsi</small></span></div>
+      <div class="phone" data-v="zirkon"><img src="video/zirkon.jpg" alt="Zirkon qapaqlar — təbii parıltı, mükəmməl forma"><span class="play"><svg><use href="#i-play"/></svg></span></div>
+      <div class="phone" data-v="indi-et"><video src="video/indi-et.mp4" poster="video/indi-et.jpg" autoplay muted loop playsinline aria-label="İndi et, 2 ay sonra ödəməyə başla"></video><img src="video/indi-et.jpg" alt="Zirkon: indi et, 2 ay sonra ödəməyə başla" hidden></div>
+      <div class="phone" data-v="evvel-sonra"><img src="video/evvel-sonra.jpg" alt="Əvvəl və sonra: yeni gülüş"><span class="play"><svg><use href="#i-play"/></svg></span></div>
+      <div class="badge b1"><span class="ic"><svg><use href="#i-card"/></svg></span><span>Yalnız şəxsiyyət vəsiqəsi ilə<small>zaminsiz · arayışsız · ilkin ödənişsiz</small></span></div>
+      <div class="badge b2"><span class="ic"><svg><use href="#i-shield"/></svg></span><span>Ağrısız və rahat müalicə<small>ödənişsiz konsultasiya</small></span></div>
     </div>
   </div>
 </section>
@@ -400,9 +405,10 @@ footer a:hover{color:#fff}
       <span class="eyebrow">Rahat ödəniş</span>
       <h2 style="margin-top:14px">Hələ də pulu <span class="hl">fikirləşirsən?</span></h2>
       <div class="big15"><b>15</b><span>AY<em>FAİZSİZ</em></span></div>
-      <p class="lead">Diş müalicəsini maddi səbəblərə görə təxirə salmayın. Ehtiyacınız olan müalicəyə elə bu gün başlaya bilərsiniz.</p>
+      <p class="lead">Diş müalicəsini maddi səbəblərə görə təxirə salmayın. Ehtiyacınız olan müalicəyə elə bu gün başlayın, ödənişi 15 aya hissə-hissə bölün.</p>
       <ul class="cr-list">
-        <li><svg><use href="#i-check"/></svg>Tək şəxsiyyət vəsiqəsi ilə — əlavə sənəd tələb olunmur</li>
+        <li><svg><use href="#i-check"/></svg>Yalnız şəxsiyyət vəsiqəsi ilə — zaminsiz və arayışsız</li>
+        <li><svg><use href="#i-check"/></svg>İlkin ödəniş tələb olunmur</li>
         <li><svg><use href="#i-check"/></svg>Faizsiz və komissiyasız, rahat aylıq ödəniş</li>
         <li><svg><use href="#i-check"/></svg>İndi müalicə et — 2 ay sonra ödəməyə başla</li>
         <li><svg><use href="#i-check"/></svg>İmplant, zirkon, protez və digər xidmətlər üçün keçərlidir</li>
@@ -435,14 +441,14 @@ footer a:hover{color:#fff}
         <span class="lbl">Keramika</span>
         <h3>Metal-keramika dişlər</h3>
         <div class="price"><s>100 AZN</s><b>89<small> AZN</small></b></div>
-        <ul><li>Hər bir diş üçün qiymət</li><li>0% faizli kredit imkanı</li><li>Təbii görünüş və möhkəmlik</li></ul>
+        <ul><li>Hər bir diş üçün qiymət</li><li>Etibarlı proses, keyfiyyətli nəticə</li><li>0% faizli kredit imkanı</li></ul>
         <a class="btn btn-line b js-wa" data-msg="Salam! Keramika dişlər (89 AZN) kampaniyası ilə maraqlanıram." href="#">Kampaniyaya yazıl</a>
       </div>
       <div class="offer top reveal">
         <span class="lbl">Ən populyar paket</span>
         <h3>Tam ağız qulluğu paketi</h3>
         <div class="price"><s>229 AZN</s><b>50<small> AZN</small></b></div>
-        <ul><li>Plomb</li><li>Rentgen</li><li>Müayinə</li><li>Təmizləmə</li><li>Ağartma</li></ul>
+        <ul><li>Dişin plomblanması</li><li>Diş daşlarının təmizlənməsi</li><li>Dişlərin ağardılması</li><li>Rentgen</li><li>Müayinə</li></ul>
         <a class="btn btn-white js-wa" data-msg="Salam! 50 AZN-lik Yeni il paketi ilə maraqlanıram." href="#">Paketi seç</a>
       </div>
       <div class="offer reveal">
@@ -492,12 +498,37 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="sec" id="clinic">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Klinikamız</span>
+        <h2 style="margin:14px 0 16px">Ağrısız və <span class="hl">rahat müalicə</span></h2>
+        <p class="lead">Müasir avadanlıq, steril şərait və peşəkar həkim heyəti. Qəbuldan əvvəl rahatlayın — biz hər addımı izah edir, müalicəni sizinlə birlikdə planlaşdırırıq.</p>
+        <div class="feats">
+          <div class="feat"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><b>Təhlükəsiz</b><small>Steril şərait və təhlükəsiz prosedurlar</small></span></div>
+          <div class="feat"><span class="ic"><svg><use href="#i-tooth"/></svg></span><span><b>Keyfiyyətli</b><small>Müasir texnologiya və materiallar</small></span></div>
+          <div class="feat"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>Etibarlı</b><small>Bakıda 3 filial, 23K+ izləyici</small></span></div>
+          <div class="feat"><span class="ic"><svg><use href="#i-smile"/></svg></span><span><b>Peşəkar həkimlər</b><small>Təcrübəli stomatoloqlar komandası</small></span></div>
+        </div>
+        <a class="btn btn-blue js-wa" href="#"><svg><use href="#i-wa"/></svg>Ödənişsiz müayinəyə yazıl</a>
+      </div>
+      <div class="cgal reveal js-gal">
+        <img src="img/klinika-qebul.jpg" alt="DentStom — qəbul zonası" loading="lazy">
+        <img src="img/klinika-reng.jpg" alt="Diş rəngi şkalası" loading="lazy">
+        <img src="img/klinika-logo.jpg" alt="DentStom Stomatoloji klinika" loading="lazy">
+        <img src="img/klinika-isiq.jpg" alt="Müasir avadanlıq" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec ice" id="videos">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Videolar</span>
       <h2>Klinikamızdan <span class="hl">videolar</span></h2>
-      <p class="lead">Həkimdən cavablar, nəticələr, kampaniyalar və qəbuldan əvvəl rahatlamaq üçün ASMR. Videoya toxunun — burada oynayacaq.</p>
+      <p class="lead">Həkimdən cavablar, əvvəl/sonra nəticələr, kredit şərtləri, kampaniyalar və qəbuldan əvvəl rahatlamaq üçün ASMR. Videoya toxunun — burada oynayacaq.</p>
     </div>
     <div class="vtabs" id="vtabs"></div>
     <div class="vids" id="vidList"></div>
@@ -585,7 +616,7 @@ footer a:hover{color:#fff}
 /* ======= Klinika məlumatları — buradan dəyişin ======= */
 const CLINIC = {
   phones: ["055 353 84 88", "070 253 84 88", "050 253 84 88"],
-  whatsapp: "994553538488",
+  whatsapp: "994502538488",
   instagram: "https://www.instagram.com/dentstom.clinics/",
   facebook: "https://www.facebook.com/Dentstom.clinics",
   hours: "Hər gün 10:00 – 22:00"
@@ -606,6 +637,7 @@ const SVC_ICONS = {
   fill:'<circle cx="12" cy="11" r="3"/><path d="M7 3c-2 0-3 2-3 4 0 5 2 14 4 14s2-4 4-4 2 4 4 4 4-9 4-14c0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/>',
   xray:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M10 17h4M12 7v12"/>',
   clean:'<path d="M14 3l7 7-9 9H5v-7z"/><path d="M9 8l7 7"/>',
+  align:'<path d="M4 9c0-3 3-5 8-5s8 2 8 5"/><path d="M4 9c0 4 3 7 8 7s8-3 8-7"/><path d="M8 6v8M12 4v12M16 6v8"/><path d="M6 20h12"/>',
   alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'
 };
 const SERVICES = [
@@ -613,39 +645,48 @@ const SERVICES = [
   {t:"Metal-keramika", i:"layers", d:"Etibarlı və sərfəli qapaqlar. Yeni il kampaniyası ilə hər diş 89 AZN.", tag:"89 AZN"},
   {t:"Vakum protezlər", i:"denture", d:"Alt və üst vakum protezlər — möhkəm tutuş, rahat istifadə, təbii görünüş.", tag:"Kredit"},
   {t:"İmplantasiya", i:"implant", d:"İtirilmiş dişlərin bərpası. İmplant + implantüstü qapaq, faizsiz kreditlə.", tag:"Kredit"},
-  {t:"Dişlərin ağardılması", i:"sparkle", d:"Sarı dişlərə son. Peşəkar ağartma ilə bir neçə ton ağ gülüş."},
+  {t:"Dişlərin ağardılması", i:"sparkle", d:"Sehrli aparat yoxdur — DentStom var! Peşəkar ağartma ilə gülüşünüzün parlaqlığını artırın."},
+  {t:"Diş düzəltmə", i:"align", d:"Əyri dişlərin düzəldilməsi — şəffaf kappa və ortodontik həllər, faizsiz kreditlə.", tag:"Kredit"},
   {t:"Vinirlər", i:"veneer", d:"Dişlərin forma və rəngini dəyişən nazik estetik örtüklər — Hollywood gülüşü."},
   {t:"Plomb və kanal müalicəsi", i:"fill", d:"Çürük dişlərin müalicəsi, estetik plomb və kanal müalicəsi."},
   {t:"Rentgen və müayinə", i:"xray", d:"Dəqiq diaqnostika və fərdi müalicə planı. İlkin konsultasiya ödənişsizdir.", tag:"Ödənişsiz"},
-  {t:"Peşəkar təmizləmə", i:"clean", d:"Diş daşlarının və ərpin təmizlənməsi — sağlam diş əti üçün."},
+  {t:"Peşəkar təmizləmə", i:"clean", d:"Diş daşlarının və ərpin təmizlənməsi — sağlam diş əti və təzə nəfəs üçün."},
   {t:"Diş ağrısı — təcili yardım", i:"alert", d:"Dişin ağrıyır? Ağrını gecikdirmə — DentStom-a zəng et, eyni gün qəbul."}
 ];
 /* Videolar: video/<ad>.mp4 faylını əlavə edin — kart avtomatik oynayacaq. */
 const VIDEOS = [
-  ["zirkon","Zirkon — təbii parıltı, mükəmməl forma","Xidmətlər"],
-  ["indi-et","Zirkon qapaqlar: indi et, 2 ay sonra ödə","Kredit"],
-  ["vakum-protez","Tək şəxsiyyətlə 12 ay faizsiz: vakum protez","Kredit"],
-  ["bir-gulus","Bir gülüş hər şeyi dəyişir — əvvəl / sonra","Nəticələr"],
-  ["zirkonium-qapaqlar","Zirkonium qapaqlar — klinikadan görüntülər","Nəticələr"],
-  ["sari-disler","Sarı dişləri ağardan aparat? Əvvəl və sonra","Nəticələr"],
-  ["hekim-4-sual","Həkimdən cavablar: implant, vinil, ödəniş","Həkimdən"],
-  ["soda-agartma","Dişləri soda ilə ağartmaq olar?","Həkimdən"],
-  ["missiya","Dişin ağrıyır? Missiya: DentStom-a zəng et","Həkimdən"],
-  ["asmr","Qəbuldan əvvəl ASMR — qulaqlıqla izləyin","ASMR"],
-  ["asmr-qulaqliq","Rahatlayın: stomatoloji ASMR","ASMR"],
-  ["keramika-89","Keramika dişlər 89 AZN — Yeni il endirimi","Kampaniya"],
-  ["kampaniya-50","229 AZN yox, cəmi 50 AZN","Kampaniya"],
-  ["yeni-il-sehri","Yeni il sehri: keramika dişlər 89 AZN","Kampaniya"],
+  ["indi-et","Zirkon: indi et, 2 ay sonra ödəməyə başla","Kredit"],
+  ["kredit-15-ay","15 ay faizsiz kredit — zaminsiz, arayışsız, ilkin ödənişsiz","Kredit"],
+  ["agiz-qoxusu","Heç kim ağız qoxuna dözmək məcburiyyətində deyil!","Kredit"],
+  ["indi-et-sonra-ode","İndi müalicə ol, sonra ödə — kampaniya başladı","Kredit"],
+  ["zirkon-kredit","Zirkon və estetik müalicə faizsiz kreditlə","Kredit"],
+  ["zirkon","Zirkon qapaqlar — təbii parıltı, mükəmməl forma","Nəticələr"],
+  ["evvel-sonra","Əvvəl və sonra: tamamilə yeni gülüş","Nəticələr"],
+  ["sari-disler","Sarı dişləri ağardan aparat? Sehrli aparat yoxdur — DentStom var!","Nəticələr"],
+  ["agartma","Peşəkar diş ağartma — gülüşünüzün parlaqlığını artırın","Nəticələr"],
+  ["hollywood","Hollywood gülüşü","Nəticələr"],
+  ["estetik-gulus","Estetik gülüş","Nəticələr"],
+  ["soda-agartma","Dişləri soda ilə ağartmaq olar? Həkim cavab verir","Həkimdən"],
+  ["protez-secimi","Protez seçərkən ən əsas amil nədir?","Həkimdən"],
+  ["kampaniya-50","229 manat yox — cəmi 50 AZN: plomb, daş təmizləmə, ağartma","Kampaniya"],
+  ["keramika-89","Keramika dişlər 89 AZN — ölkənin ən böyük endirimi","Kampaniya"],
+  ["saxta-baba","Şaxta babanın dişi ağrıyır!","Kampaniya"],
   ["disi-ucdu","Yeni il görüşündə dişi uçdu!","Kampaniya"],
-  ["saxta-baba","Şaxta babanın dişi ağrıyır!","Kampaniya"]
+  ["dis-fircasi","Fırçanı seç ki, kəlbətinə ehtiyac qalmasın","Məsləhət"],
+  ["dis-duzeltme","Diş düzəltdirmək istəyənlər üçün","Klinika"],
+  ["asmr","Qəbuldan əvvəl ASMR — qulaqlıqla izləyin","Klinika"],
+  ["kappa","Şəffaf kappa — yaxından","Klinika"]
 ];
 const FAQ = [
-  ["Faizsiz kredit üçün hansı sənədlər lazımdır?","Yalnız şəxsiyyət vəsiqəsi. Kredit 15 ayadək faizsiz və komissiyasızdır; implant, zirkon, protez və digər stomatoloji xidmətlər üçün keçərlidir. Müalicəni indi edib ödənişə 2 ay sonra başlamaq da mümkündür."],
+  ["Faizsiz kredit üçün hansı sənədlər lazımdır?","Yalnız şəxsiyyət vəsiqəsi — zamin, arayış və ilkin ödəniş tələb olunmur. Kredit 15 ayadək faizsiz və komissiyasızdır; implant, zirkon, protez və digər stomatoloji xidmətlər üçün keçərlidir. Müalicəni indi edib ödənişə 2 ay sonra başlamaq da mümkündür."],
   ["Konsultasiya ödənişlidir?","Xeyr, ilkin konsultasiya ödənişsizdir. Həkim müayinə edir, müalicə planını və qiyməti izah edir, kredit hesablamasını birlikdə edirsiniz."],
-  ["Dişləri soda ilə ağartmaq olar?","Tövsiyə olunmur. Soda abraziv təsirə malikdir və müntəzəm istifadədə diş minasını aşındıra, həssaslıq yarada bilər. Təhlükəsiz nəticə üçün peşəkar ağartma prosedurunu seçin."],
+  ["Dişləri soda ilə ağartmaq olar?","Soda keçici ağardıcı effekt verə bilər, amma davamlı istifadə mina qatını aşındırır və əksinə, dişlərin ömrünü qısaldır. Ağ gülüş üçün diş daşlarının peşəkar təmizlənməsi və ağartma proseduru təhlükəsiz yoldur."],
   ["Zirkon və metal-keramika arasında fərq nədir?","Zirkon metal əsassızdır — işığı təbii diş kimi keçirir, diş əti kənarında boz xətt yaratmır və biouyğundur. Metal-keramika isə daha sərfəli, möhkəm həll variantıdır. Hansının sizə uyğun olduğunu həkim müayinədən sonra deyəcək."],
   ["Vinir dişlərə zərər verirmi?","Vinirlər həkim tərəfindən düzgün planlaşdırılıb hazırlandıqda estetik və etibarlı həlldir. Hazırlıq dərəcəsi dişin vəziyyətindən asılıdır — bunu konsultasiyada ətraflı izah edirik."],
   ["İmplant əməliyyatı ağrılıdır?","Prosedur yerli anesteziya altında aparılır, ona görə əməliyyat zamanı ağrı hiss olunmur. Sonrakı günlərdə yüngül narahatlıq ola bilər, həkim lazımi tövsiyələri verir."],
+  ["Dişləri necə fırçalamaq lazımdır?","Gündə 2 dəfə, hər dəfə ən azı 2 dəqiqə. Yumşaq və ya orta sərtlikdə fırça seçin, dişlər arasını diş sapı ilə təmizləyin və ildə 1–2 dəfə peşəkar təmizləmədən keçin. Düzgün fırça seçin ki, kəlbətinə ehtiyac qalmasın!"],
+  ["Ağız qoxusunun səbəbi nədir?","Ən çox diş daşı, çürük dişlər və diş əti iltihabı səbəb olur. Peşəkar təmizləmə və lazımi müalicədən sonra problem adətən aradan qalxır. Müayinə ödənişsizdir — səbəbi birlikdə müəyyən edək."],
+  ["Protez seçərkən nəyə diqqət etmək lazımdır?","Ən əsas amil protezin ağıza tam uyğunlaşması və rahatlığıdır. Düzgün hazırlanmış protez həm estetik görünür, həm də gündəlik istifadədə rahat olur. Vakum protezlər yüngül quruluşu və möhkəm tutuşu ilə seçilir."],
   ["İş saatlarınız necədir?","Bütün filiallarımız hər gün 10:00-dan 22:00-dək açıqdır. Qəbula zənglə, WhatsApp ilə və ya saytdakı formdan yazıla bilərsiniz."]
 ];
 const POSTS = [["post-15ay","15 ay faizsiz kredit imkanı"],["post-pulu","Hələ də pulu fikirləşirsən?"],["post-zirkon","Zirkon diş"],["post-vakum","Vakum protezlər"],["post-agri","Diş ağrısı?"],["post-deyer","Dişlərinizə dəyər verin"]];
@@ -704,8 +745,9 @@ const openVid = (v,t) => { vm.classList.remove('missing'); vmv.poster=`video/${v
   vm.querySelector('p').textContent=t||''; vm.classList.add('open'); document.body.classList.add('lock'); vmv.play().catch(()=>{}); };
 vmv.addEventListener('error',()=>{ if(vm.classList.contains('open')) vm.classList.add('missing'); });
 $('vidList').addEventListener('click',e=>{const c=e.target.closest('.vid'); if(c) openVid(c.dataset.v,c.dataset.t)});
-document.querySelectorAll('.phone').forEach(p=>p.addEventListener('click',()=>openVid(p.dataset.v,p.querySelector('img').alt)));
-const vclose=()=>{vmv.pause(); vmv.removeAttribute('src'); vmv.load(); vm.classList.remove('open','missing'); document.body.classList.remove('lock')};
+document.querySelectorAll('.phone').forEach(p=>p.addEventListener('click',()=>{const hv=p.querySelector('video'); if(hv) hv.pause(); openVid(p.dataset.v,p.querySelector('img').alt);}));
+const heroVid=document.querySelector('.phone video'); const resumeHero=()=>heroVid&&heroVid.play().catch(()=>{});
+const vclose=()=>{vmv.pause(); vmv.removeAttribute('src'); vmv.load(); vm.classList.remove('open','missing'); document.body.classList.remove('lock'); resumeHero()};
 vm.querySelector('.x').onclick=vclose; vm.addEventListener('click',e=>{if(e.target===vm)vclose()});
 
 /* booking */
